@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-R" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Autobiografia Recuperacion</title>
+  <link rel="icon" href="./imagenes/Captura_de_pantalla_2025-11-07_134151-removebg-preview (1) (1).png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .smooth-transition { transition: all 0.4s ease; }
+    .hero-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)); }
+    .card-gradient { background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0)); }
+    .glow-effect { box-shadow: 0 0 20px rgba(255,255,255,0.15); }
+    .card-click:active {
+      border: 2px solid red !important;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+      transform: scale(1.02);
+    }
+    .golden-glow {
+      box-shadow: 0 0 25px 5px rgba(255, 215, 0, 0.4), inset 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans relative">
+
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 smooth-transition bg-red-600 text-white">
+    <div class="container mx-auto px-4 py-4">
+      <nav class="flex items-center justify-between">
+        <div class="flex items-center">
+          <img src="./imagenes/Generated_Image_November_07__2025_-_2_27PM-removebg-preview (1).png" alt="Logo de tu marca" class="h-16 w-auto">
+        </div>
+        <ul id="desktop-nav" class="hidden md:flex items-center gap-8 text-sm uppercase font-semibold">
+          <li><a href="#hero" class="hover:text-yellow-400 smooth-transition">Inicio</a></li>
+          <li><a href="#career" class="hover:text-yellow-400 smooth-transition">Anecdotas</a></li>
+          <li><a href="#achievements" class="hover:text-yellow-400 smooth-transition">Logros</a></li>
+          <li><a href="#footer" class="hover:text-yellow-400 smooth-transition">Contacto</a></li>
+        </ul>
+        <a id="main-btn" href="https://juanvegaxlo.wixsite.com/autobiografia-de-mes" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-900 smooth-transition">
+          Leer  mi Autobiografía
+        </a>
+        <button id="menu-btn" class="md:hidden text-white text-2xl">☰</button>
+      </nav>
+      <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 animate-fade-in">
+        <ul class="flex flex-col gap-4">
+          <li><a href="#hero" class="block hover:text-yellow-400 smooth-transition">Inicio</a></li>
+          <li><a href="#career" class="block hover:text-yellow-400 smooth-transition">Historias</a></li>
+          <li><a href="#achievements" class="block hover:text-yellow-400 smooth-transition">Familia</a></li>
+          <li><a href="#footer" class="block hover:text-yellow-400 smooth-transition">Contacto</a></li>
+          <li>
+            <a href="https://juanvegaxlo.wixsite.com/autobiografia-de-mes" target="_blank" rel="noopener noreferrer" class="block bg-black text-white w-full py-2 rounded-lg hover:bg-gray-900 smooth-transition text-center">
+              Leer  mi Autobiografía
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section id="hero" class="relative min-h-screen flex items-center justify-center bg-red-700 overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('./assets/hero-ronaldo.jpg');"></div>
+
+    <div class="relative z-10 container mx-auto px-6 py-32">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-left">
+          <p class="font-semibold text-yellow-300 text-lg mb-3 uppercase">MI VIDA</p>
+          <h1 class="text-6xl md:text-7xl font-extrabold mb-4 leading-tight">
+            <span class="text-white block">MI</span>
+            <span class="text-yellow-400 block">HISTORIA</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/90 mb-10 max-w-lg leading-relaxed">
+            Descubre el viaje que me transformó: las caídas, los aprendizajes y los sueños que me trajeron hasta aquí.
+
+          </p>
+          <div class="flex flex-wrap gap-4">
+           <a href="https://juanvegaxlo.wixsite.com/autobiografia-de-mes" target="_blank" rel="noopener noreferrer" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 smooth-transition">
+  Leer mi historia
+</a>
+            <button class="border border-white px-6 py-3 rounded-lg text-white hover:bg-white hover:text-black smooth-transition">
+              Ver Trailer
+            </button>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col items-center">
+          <div class="relative h-[520px] w-full rounded-2xl overflow-hidden shadow-2xl glow-effect" id="carousel"></div>
+
+          <button id="prev-btn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/70 text-white w-10 h-10 flex items-center justify-center rounded-full hover:bg-black smooth-transition z-30">‹</button>
+          <button id="next-btn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/70 text-white w-10 h-10 flex items-center justify-center rounded-full hover:bg-black smooth-transition z-30">›</button>
+
+          <div class="flex justify-center items-center mt-6 space-x-3" id="indicators"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" class="relative py-20" style="background-color: #1F1F1F;">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-5xl font-extrabold mb-12">
+        <span class="text-white">Momentos </span><span class="text-red-600">Importantes</span>
+      </h1>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-black rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg card-click">
+          <div class="text-yellow-400 text-4xl mb-4">⭐</div>
+          <h3 class="text-yellow-400 text-sm font-semibold mb-2 uppercase">Nacimiento</h3>
+          <h4 class="text-white text-2xl font-bold mb-3">Nacimiento 2008</h4>
+          <p class="text-white">Hace 17 años en la ciudad de bogota naci en la clinica el occidente</p>
+        </div>
+
+        <div class="bg-black rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg card-click">
+          <div class="text-yellow-400 text-4xl mb-4">🏆</div>
+          <h3 class="text-yellow-400 text-sm font-semibold mb-2 uppercase"> Infancia</h3>
+          <h4 class="text-white text-2xl font-bold mb-3">Niñez</h4>
+          <p class="text-white">toda mi niñez me crie con mi abuela y mi hermana daniela desde que tengo memoria vivo con ellas </p>
+        </div>
+
+        <div class="bg-black rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg card-click">
+          <div class="text-yellow-400 text-4xl mb-4">⛹‍♂</div>
+          <h3 class="text-yellow-400 text-sm font-semibold mb-2 uppercase">Deporte</h3>
+          <h4 class="text-white text-2xl font-bold mb-3">Futbol</h4>
+          <p class="text-white">Desde muy chico juego futbol,siempre he participado en torneos y destacado en muchos de ellos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements" class="relative py-20 bg-black">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-5xl font-extrabold mb-6 tracking-tight">
+        <span class="text-white">ANECDOTAS  </span><span class="text-yellow-400">GrACIOSAS</span>
+      </h1>
+      <p class="text-gray-400 text-lg mb-16">En mi autobiografia hay momentos chistosos que valen la pena contar en mi libro</p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg" style="background-color: #1F1F1F;">
+          <h2 class="text-5xl font-extrabold text-red-500 mb-3">2014</h2>
+          <h3 class="text-white text-xl font-bold mb-2">Los golpes de la vida</h3>
+          <p class="text-gray-300 text-sm">Me lesiona la muñeca intentando pasar el pasa manos</p>
+        </div>
+
+        <div class="rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg" style="background-color: #1F1F1F;">
+          <h2 class="text-5xl font-extrabold text-red-500 mb-3">2016</h2>
+          <h3 class="text-white text-xl font-bold mb-2">Torneo pony</h3>
+          <p class="text-gray-300 text-sm">Llegamos a la semifinal de ese torneo</p>
+        </div>
+
+        <div class="rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg" style="background-color: #1F1F1F;">
+          <h2 class="text-5xl font-extrabold text-red-500 mb-3">2018</h2>
+          <h3 class="text-white text-xl font-bold mb-2">Títulos de club</h3>
+          <p class="text-gray-300 text-sm">Sali campeon de la liga de bogota con millonarios</p>
+        </div>
+
+        <div class="rounded-xl p-8 hover:bg-red-600 smooth-transition shadow-lg" style="background-color: #1F1F1F;">
+          <h2 class="text-5xl font-extrabold text-red-500 mb-3">2020</h2>
+          <h3 class="text-white text-xl font-bold mb-2">Pandemia </h3>
+          <p class="text-gray-300 text-sm">En mi aburrimiento en la pandemia hize un curso de programacion de javascript</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl py-10 px-6 md:px-12 max-w-5xl mx-auto text-left mt-8" style="background-color: #1F1F1F;">
+        <h2 class="text-3xl font-bold text-center mb-8 text-white">Hitos Destacados</h2>
+        <div class="grid md:grid-cols-2 gap-4 text-gray-200 text-lg">
+          <ul class="space-y-3 list-none">
+            <li><span class="text-yellow-400">●</span> Siempre me han gustado los deportes y destacado en muchos</li>
+            <li><span class="text-yellow-400">●</span> para el 2023 conoci un deporte del cual me enamore el baloncesto</li>
+            <li><span class="text-yellow-400">●</span> tuve la fortuna de conocer la playa con mi familia</li>
+          </ul>
+          <ul class="space-y-3 list-none">
+            <li><span class="text-yellow-400">●</span>Para el 2024 tuve una lesion en el isquiotibial </li>
+            <li><span class="text-yellow-400">●</span>Siempre me ha gustado la tecnologia y me gustaria estudiar algo relacionado</li>
+            <li><span class="text-yellow-400">●</span>Para 2025 me encuentro haciendo esta pagina e intentado pasar el año </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe" class="bg-red-600 py-12 golden-glow">
+    <div class="container mx-auto text-center px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4"> <span class="text-white">Suscríbete a mi </span><span class="text-yellow-300">Libro</span>
+      </h2>
+      
+      <p class="text-white italic text-lg mb-6">
+        "si caes, cae con las botas puestas"
+      </p>
+      <div class="flex flex-col md:flex-row justify-center items-center gap-4 max-w-2xl mx-auto">
+        <button class="bg-yellow-400 hover:bg-yellow-300 text-black font-semibold px-6 py-3 rounded-lg smooth-transition shadow-lg">
+          Ver Libro
+        </button>
+        <input type="email" placeholder="@gmail.com" class="px-5 py-3 rounded-lg w-full md:w-72 bg-black/40 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-300">
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer" class="bg-black text-gray-300 pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        
+        <div class="lg:col-span-2">
+          <img src="./imagenes/Generated_Image_November_07__2025_-_2_27PM-removebg-preview (1).png" alt="Logo de tu marca" class="h-16 w-auto mb-3">
+          <p class="text-sm text-gray-400 mb-6 max-w-xs">
+            La autobiografía mia juan diego vega recuperacion de tics. Una historia de dedicación, pasión y excelencia sin límites.
+          </p>
+
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center text-white" aria-label="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.25 2.25h6.588l4.47 5.975L18.244 2.25zM17.006 19.5h1.5l-5.83-7.74L6.98 4.5H5.48l5.83 7.74L17.006 19.5z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center text-white" aria-label="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.664 4.771-4.919 4.919-1.266.058-1.647.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.227 1.664 4.771 4.919 4.919 1.266-.058 1.647-.07 4.85-.07zM12 4.86c-1.92 0-2.193.007-2.953.043-2.06.094-3.223 1.26-3.316 3.316-.036.76-.043 1.032-.043 2.953s.007 2.193.043 2.953c.094 2.06 1.26 3.223 3.316 3.316.76.036 1.032.043 2.953.043s2.193-.007 2.953-.043c2.06-.094 3.223-1.26 3.316-3.316.036-.76.043-1.032.043-2.953s-.007-2.193-.043-2.953c-.094-2.06-1.26-3.223-3.316-3.316-.76-.036-1.032-.043-2.953-.043zM12 9.148c-1.59 0-2.88 1.29-2.88 2.88s1.29 2.88 2.88 2.88 2.88-1.29 2.88-2.88-1.29-2.88-2.88-2.88zm0 4.636c-.96 0-1.748-.788-1.748-1.748s.788-1.748 1.748-1.748 1.748.788 1.748 1.748-.788 1.748-1.748-1.748zM17.18 7.82c-.6 0-1.08.48-1.08 1.08s.48 1.08 1.08 1.08 1.08-.48 1.08-1.08-.48-1.08-1.08-1.08z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center text-white" aria-label="WhatsApp">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.246-15.23 0C.525 3.447.001 5.922.001 12s.524 8.553 4.384 8.816c3.6.246 11.626.246 15.23 0C23.475 20.553 24 18.078 24 12s-.525-8.553-4.385-8.816zM9.563 15.428V8.572l6.54 3.428-6.54 3.428z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden lg:block"></div> 
+
+        <div>
+          <h3 class="text-white font-semibold mb-4">Navegación</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#hero" class="text-gray-400 hover:text-white">Inicio</a></li>
+            <li><a href="#career" class="text-gray-400 hover:text-white">Anecdotas</a></li>
+            <li><a href="#achievements" class="text-gray-400 hover:text-white">Logros</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-semibold mb-4">Recursos</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-gray-400 hover:text-white">Galería</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Biografía Completa</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Documentales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-semibold mb-4">Legal</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-gray-400 hover:text-white">Privacidad</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Términos</a></li>
+            <li><a href="#footer" class="text-gray-400 hover:text-white">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between text-xs text-gray-500">
+        <p class="mb-4 md:mb-0">
+          © 2026 recuperacion tics. Todos los derechos reservados.
+        </f>
+        <p>
+          Diseñado con pasión por el fútbol.
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    window.addEventListener('scroll', () => {
+      const heroHeight = document.getElementById('hero').offsetHeight;
+      if (window.scrollY < heroHeight - 50) {
+        header.classList.remove('bg-black');
+        header.classList.add('bg-red-600');
+      } else {
+        header.classList.remove('bg-red-600');
+        header.classList.add('bg-black');
+      }
+    });
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.textContent = mobileMenu.classList.contains('hidden') ? '☰' : '✕';
+    });
+
+    const carouselData = [
+      { title: "Unidos", subtitle: "Viajes inolvidables", desc: "viajes en familia que nunca faltan.", img: "./imagenes/Imagen de WhatsApp 2025-11-06 a las 22.05.53_055b052a.jpg" },
+      { title: "Parceros", subtitle: "English day -  6 de noviembre", desc: "Dia lengedario con los parceros", img: "./imagenes/Imagen de WhatsApp 2025-11-06 a las 22.27.32_997fe44c.jpg" },
+      { title: "Millonarios", subtitle: "Liga de bogota", desc: "Campeones liga de bogta 2019", img: "./imagenes/Imagen de WhatsApp 2025-11-06 a las 22.41.41_4eef90ab.jpg" },
+      
+      // --- PRIMERA IMAGEN QUE AÑADIMOS ---
+      { title: "Mi Familia", subtitle: "Momentos Inolvidables", desc: "Un recuerdo especial.", img: "./imagenes/Imagen de WhatsApp 2025-11-06 a las 21.32.58_f12d3745.jpg" },
+
+      // --- NUEVA IMAGEN AÑADIDA ---
+      { title: "Mi Familia", subtitle: "Navidades Inolvidables", desc: "Recuerdos especiales", img: "./imagenes/Imagen de WhatsApp 2025-11-06 a las 21.55.00_81722688.jpg" }
+    ];
+
+    const carousel = document.getElementById('carousel');
+    const indicators = document.getElementById('indicators');
+    let current = 0;
+
+    function renderIndicators() {
+      indicators.innerHTML = carouselData.map((_, i) => `
+        <div class="h-[3px] w-10 rounded-full transition-all duration-300 ${i === current ? 'bg-yellow-400' : 'bg-gray-500/40'}"></div>
+      `).join('');
+    }
+
+    function renderCarousel() {
+      carousel.innerHTML = `
+        <div class="absolute inset-0 smooth-transition">
+          <img src="${carouselData[current].img}" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 text-white">
+            <p class="text-yellow-400 text-sm mb-1">${carouselData[current].subtitle}</p>
+            <h3 class="text-2xl font-bold mb-2">${carouselData[current].title}</h3>
+            <p class="text-gray-200">${carouselData[current].desc}</p>
+          </div>
+        </div>
+      `;
+      renderIndicators();
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      current = (current + 1) % carouselData.length;
+      renderCarousel();
+    });
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      current = (current - 1 + carouselData.length) % carouselData.length;
+      renderCarousel();
+    });
+    setInterval(() => {
+      current = (current + 1) % carouselData.length;
+      renderCarousel();
+    }, 8000);
+    renderCarousel();
+  </script>
+
+  <a href="https://wa.me/573217091411?text=hola%20quiero%20conocer%20mas%20de%20tu%20autobiograf%C3%ADa" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 bg-green-500 w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 smooth-transition z-50">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.504.658.67-2.431-.155-.248a6.6 6.6 0 0 1-.963-3.396c0-3.61 2.932-6.542 6.543-6.542a6.54 6.54 0 0 1 6.543 6.543c0 3.61-2.932 6.543-6.543 6.543m3.612-4.408c-.227-.116-1.35-.666-1.56-.742-.208-.076-.358-.116-.507.116-.15.232-.59.742-.724.888-.133.144-.267.162-.5.046-.232-.116-.967-.358-1.84-1.136-.68-.606-1.14-1.344-1.274-1.56c-.133-.217-.014-.33.102-.448.102-.102.232-.266.348-.399.116-.133.15-.232.227-.38.076-.15.038-.282-.019-.399-.057-.116-.507-1.217-.694-1.666-.18-.43-.366-.372-.507-.378-.134-.008-.282-.008-.43-.008s-.38.057-.59.282c-.208.227-.796.776-.796 1.89C2.92 8.24 3.73 9.15 3.85 9.303c.116.15 1.558 2.39 3.78 3.318.556.267.99.426 1.33.543.6.208 1.12.18 1.54.102.46-.084 1.35-.55 1.54-1.077.19-.527.19-.976.133-1.077-.057-.102-.208-.162-.43-.282z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
